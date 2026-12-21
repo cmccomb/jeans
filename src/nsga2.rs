@@ -809,7 +809,7 @@ mod tests {
             .unwrap();
         let mut rng = rand::rngs::StdRng::seed_from_u64(5);
         let report = engine.run(&mut rng).unwrap();
-        assert!(!report.pareto_solutions.is_empty());
+        assert_ne!(report.pareto_solutions, Vec::<Vec<f64>>::new());
         assert_eq!(
             report.pareto_solutions.len(),
             report.pareto_objectives.len()
@@ -855,6 +855,6 @@ mod tests {
     #[test]
     fn component_wise_median_handles_empty_input() {
         let medians = component_wise_median(&[]);
-        assert!(medians.is_empty());
+        assert_eq!(medians, Vec::<f64>::new());
     }
 }

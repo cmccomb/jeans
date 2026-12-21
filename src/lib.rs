@@ -72,6 +72,9 @@ pub struct Settings {
     /// The lower bounds for each dimension of the problem space
     pub lower_bound: Vec<f64>,
     /// The fitness function used to evaluate how good solutions are
+    ///
+    /// By default, fitness is the negative Sphere objective, so the highest
+    /// fitness occurs at the origin.
     pub fitness_function: Box<dyn FnMut(Vec<f64>) -> f64>,
 }
 
@@ -79,7 +82,7 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
-            fitness_function: Box::new(benchfun::single::Sphere::f),
+            fitness_function: Box::new(|genes| -benchfun::single::Sphere::f(genes)),
             population_size: 100,
             number_of_generations: 100,
             crossover_probability: 0.5,
@@ -96,13 +99,13 @@ impl Default for Settings {
 }
 
 impl Settings {
-    /// This functions allows you to set the fitness function
+    /// Sets the fitness function used by the legacy optimizer.
     ///
-    /// For instance, you can use one of hte built-in function found [here](functions/index.html#functions):
+    /// The optimizer maximizes fitness. Negate a minimization objective to use it as fitness.
     /// ```
     /// use benchfun::*;
     /// let mut set = jeans::Settings::default();
-    /// set.set_fitness_function(benchfun::single::Sphere::f);
+    /// set.set_fitness_function(|genes| -benchfun::single::Sphere::f(genes));
     /// ```
     /// Or you can use a lambda to implement your own:
     /// ```
