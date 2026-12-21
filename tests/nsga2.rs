@@ -38,7 +38,7 @@ fn nsga2_finds_non_dominated_solutions() {
         .unwrap();
     let mut rng = rand::rngs::StdRng::seed_from_u64(13);
     let report = engine.run(&mut rng).unwrap();
-    assert!(!report.pareto_objectives.is_empty());
+    assert_ne!(report.pareto_objectives, Vec::<Vec<f64>>::new());
     assert_eq!(report.generations, report.experiment.metadata.generations);
     assert_eq!(report.experiment.final_population.len(), 12);
     assert!(report.experiment.stats.generations() > 0);

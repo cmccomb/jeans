@@ -126,8 +126,11 @@ impl SimulatedBinaryCrossover {
         } else {
             (2.0 * (1.0 - u)).powf(-1.0 / (self.distribution_index + 1.0))
         };
-        let child1 = 0.5 * ((1.0 + beta) * value_a + (1.0 - beta) * value_b);
-        let child2 = 0.5 * ((1.0 - beta) * value_a + (1.0 + beta) * value_b);
+        let half_beta = 0.5 * beta;
+        let primary_weight = 0.5 + half_beta;
+        let secondary_weight = 0.5 - half_beta;
+        let child1 = primary_weight * value_a + secondary_weight * value_b;
+        let child2 = secondary_weight * value_a + primary_weight * value_b;
         (child1, child2)
     }
 }
@@ -212,6 +215,7 @@ fn random_unit(rng: &mut dyn RngCore) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rand::rngs::mock::StepRng;
     use rand::thread_rng;
 
     struct Swap;
@@ -239,6 +243,19 @@ mod tests {
     }
 
     #[test]
+    fn sbx_avoids_overflow_when_interpolating_large_genes() {
+        let operator = SimulatedBinaryCrossover::new(10.0).unwrap();
+        let mut rng = StepRng::new(1 << 62, 0);
+        let lower = 0.625 * f64::MAX;
+        let upper = 0.875 * f64::MAX;
+
+        let (first, second) = operator.crossover(&[lower], &[upper], &mut rng);
+
+        assert!((lower..=upper).contains(&first[0]));
+        assert!((lower..=upper).contains(&second[0]));
+    }
+
+    #[test]
     fn sbx_respects_identical_parents() {
         let operator = SimulatedBinaryCrossover::new(15.0).unwrap();
         let parent_a = [1.0, 2.0];
@@ -255,7 +272,7 @@ mod tests {
         let parent_b = [2.0];
         let mut rng = thread_rng();
         let (child_a, child_b) = operator.crossover(&parent_a, &parent_b, &mut rng);
-        for value in child_a.into_iter().chain(child_b.into_iter()) {
+        for value in child_a.into_iter().chain(child_b) {
             assert!((-1.0..=3.0).contains(&value));
         }
     }

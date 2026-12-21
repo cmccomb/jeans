@@ -1,6 +1,13 @@
 use benchfun::*;
 
 #[test]
+fn default_fitness_prefers_the_sphere_minimizer() {
+    let mut fitness = jeans::Settings::default().fitness_function;
+
+    assert!(fitness(vec![0.0, 0.0]) > fitness(vec![1.0, 1.0]));
+}
+
+#[test]
 fn simple() {
     // Instantiate and define settings
     let settings = jeans::Settings::default();

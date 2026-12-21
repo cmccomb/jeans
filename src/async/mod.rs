@@ -137,9 +137,7 @@ where
     /// Returns [`AsyncEvaluatorError::Runtime`] when the Tokio runtime cannot
     /// be initialized.
     pub fn new(problem: P) -> Result<Self, AsyncEvaluatorError> {
-        let parallelism = thread::available_parallelism()
-            .map(std::num::NonZeroUsize::get)
-            .unwrap_or(1);
+        let parallelism = thread::available_parallelism().map_or(1, std::num::NonZeroUsize::get);
         Self::with_max_concurrency(problem, parallelism)
     }
 

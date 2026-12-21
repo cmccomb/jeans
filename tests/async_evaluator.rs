@@ -223,5 +223,8 @@ fn a_failed_batch_cancels_and_drains_remaining_jobs() {
         .evaluate_population(&[vec![0.0], vec![1.0]])
         .is_err());
     assert_eq!(count.load(Ordering::SeqCst), 0);
-    assert!(evaluator.evaluate_population(&[]).unwrap().is_empty());
+    assert_eq!(
+        evaluator.evaluate_population(&[]).unwrap(),
+        Vec::<f64>::new()
+    );
 }

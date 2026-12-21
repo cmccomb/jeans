@@ -6,6 +6,10 @@
 - Use benchfun 0.2.0 for benchmark definitions, including its shared ZDT1 objective.
   Corrected objective formulas mean historical benchmark results are not directly
   comparable; record both crate versions and the RNG seed in reported experiments.
+- Preserve the legacy optimizer's default Sphere optimum at the origin by
+  maximizing the negative of the corrected objective.
+- Avoid intermediate overflow when simulated binary crossover interpolates
+  large finite gene values.
 - Replace async batch barriers with a bounded rolling queue, preserving candidate
   order while avoiding idle slots. Cancel and drain remaining tasks after a failure.
 - Update the cantilever example to trussx 0.3, explicitly use the specified tip load,
