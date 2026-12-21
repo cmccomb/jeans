@@ -16,8 +16,3 @@
   and validate candidate areas before structural analysis.
 - Test both structural response and async refill/cancellation behavior.
 - Update CI tooling and lint/test all targets and features.
-
-benchfun 0.2.0 must be published before jeans 0.2.0 can be verified and published
-against crates.io. For coordinated local validation, use Cargo's `--config
-'patch.crates-io.benchfun.path="/path/to/benchfun"'` override; no filesystem path is
-embedded in the published manifest.
