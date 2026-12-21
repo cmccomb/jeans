@@ -214,6 +214,12 @@ The crate ships runnable examples that showcase the higher-level engines:
 - `cargo run --example trussx_cantilever` sizes a three-member cantilever using
   the [`trussx`](https://crates.io/crates/trussx) structural solver, balancing
   lightweight members against a tip-deflection penalty.
+- `cargo run --release --example multi_load_truss` uses NSGA-II and `trussx` to
+  size ten steel tubes under two load cases. It prints mass and worst-case
+  deflection for feasible designs that satisfy buckling and yield limits.
+- `cargo run --release --example vibration_calibration` fits six modal parameters
+  to a noisy synthetic frequency sweep. It uses the bounded async evaluator
+  with simulated solver latency and reports error on held-out frequencies.
 
 ## Development
 
